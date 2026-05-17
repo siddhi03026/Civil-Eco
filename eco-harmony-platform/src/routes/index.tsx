@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { IMG } from "@/lib/images";
 import { apiRequest } from "@/lib/api";
 import { STORIES } from "@/lib/mock-data";
+import founderImg from "@/assets/image.png.jpeg";
 import {
   Camera, Trophy, BarChart3, Bot, Leaf, ArrowRight, Send, Sparkles,
 } from "lucide-react";
@@ -91,74 +92,61 @@ function Hero() {
         <div className="hero-orb hero-orb--one animate-float-slow" />
         <div className="hero-orb hero-orb--two animate-drift-right" />
       </div>
-      <div className="relative z-10 mx-auto max-w-7xl px-4 md:px-8 pt-16 pb-24 md:pt-24 md:pb-32">
-        <div className="grid lg:grid-cols-[1.15fr_1fr] gap-8 items-center">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 md:px-8 pt-12 md:pt-20 lg:pt-24 pb-16 md:pb-28 lg:pb-32">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.15fr_1fr] gap-6 md:gap-8 lg:gap-10 items-center">
           {/* Left: copy */}
           <div className="max-w-2xl animate-fade-in-up">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card/85 backdrop-blur border border-border/60 shadow-card text-xs font-medium text-foreground animate-slide-in-left">
               <Leaf className="h-3.5 w-3.5 text-primary animate-sway" />
               Sanitation · Awareness · Action
             </div>
-            <h1 className="mt-6 text-4xl md:text-6xl font-bold leading-[1.05] text-white drop-shadow-[0_2px_12px_rgba(0,40,15,0.45)]">
+            <h1 className="mt-4 md:mt-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] text-white drop-shadow-[0_2px_12px_rgba(0,40,15,0.45)]">
               Clean Environment,<br />
               <span className="text-white">Healthy Future</span>
             </h1>
-            <p className="mt-5 text-base md:text-lg text-white/95 max-w-xl drop-shadow-[0_1px_6px_rgba(0,30,10,0.5)] animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+            <p className="mt-4 md:mt-5 text-sm md:text-base lg:text-lg text-white/95 max-w-xl drop-shadow-[0_1px_6px_rgba(0,30,10,0.5)] animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
               Together we can build cleaner cities and greener villages. Report issues,
               take daily challenges, and inspire your community.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-              <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 shadow-glow transition-transform hover:scale-105">
+            <div className="mt-6 md:mt-8 flex flex-col sm:flex-row flex-wrap gap-3 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+              <Button asChild size="lg" className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 shadow-glow transition-transform hover:scale-105">
                 <Link to="/register">
                   Get Started <ArrowRight className="ml-1 h-4 w-4" />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="bg-primary/30 backdrop-blur border-white/40 text-white hover:bg-primary/50 hover:text-white transition-transform hover:scale-105">
+              <Button asChild size="lg" className="w-full sm:w-auto bg-primary/30 backdrop-blur border-white/40 text-white hover:bg-primary/50 hover:text-white transition-transform hover:scale-105">
                 <Link to="/app/report">Report Issue</Link>
               </Button>
             </div>
-            <div className="mt-10 flex flex-wrap gap-6 text-sm text-white/90 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+            <div className="mt-8 md:mt-10 flex flex-col sm:flex-row flex-wrap gap-4 md:gap-6 text-sm text-white/90 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
               <Stat n={`${stats.resolvedIssues.toLocaleString()}+`} l="Issues resolved" />
               <Stat n={`${stats.communities}`} l="Cities & villages" />
               <Stat n={`${(stats.totalPoints / 1000000).toFixed(1)}M`} l="Eco-points earned" />
             </div>
           </div>
 
-          {/* Right: impact panel */}
-          <div className="relative hidden lg:block animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-            <div className="relative mx-auto max-w-[440px] hover:scale-[1.02] transition-transform duration-500">
-              <Card className="border-white/35 bg-white/15 backdrop-blur-md text-white shadow-glow">
-                <div className="p-6">
-                  <p className="text-xs uppercase tracking-[0.18em] text-white/80">Community Pulse</p>
-                  <h3 className="mt-2 text-2xl font-bold">This Week's Green Impact</h3>
-                  <p className="mt-2 text-sm text-white/90">Volunteers, school children and local groups are actively improving neighborhoods.</p>
-                  <div className="mt-5 space-y-3">
-                    <div className="flex items-center justify-between rounded-xl bg-white/12 px-3 py-2">
-                      <span className="flex items-center gap-2 text-sm"><Camera className="h-4 w-4" /> Reports submitted</span>
-                      <span className="font-semibold">{stats.activeIssues.toLocaleString()}</span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-xl bg-white/12 px-3 py-2">
-                      <span className="flex items-center gap-2 text-sm"><Trophy className="h-4 w-4" /> Challenges completed</span>
-                      <span className="font-semibold">{Math.max(1204, Math.floor(stats.totalPoints / 50)).toLocaleString()}</span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-xl bg-white/12 px-3 py-2">
-                      <span className="flex items-center gap-2 text-sm"><Bot className="h-4 w-4" /> AI guidance sessions</span>
-                      <span className="font-semibold">{Math.max(3190, Math.floor(stats.activeIssues * 3.2)).toLocaleString()}</span>
-                    </div>
+          {/* Right: co-founder profile - Responsive on all screens */}
+          <div className="animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+            <div className="flex flex-col items-center justify-center py-8 md:py-12 lg:pt-12">
+              {/* Profile Image */}
+              <div className="relative mb-4 md:mb-6">
+                <div className="w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 lg:w-52 lg:h-52 rounded-full bg-gradient-to-br from-emerald-300 via-lime-200 to-green-300 p-1 shadow-lg hover:shadow-xl transition-shadow animate-flip-slow">
+                  <div className="w-full h-full rounded-full overflow-hidden bg-emerald-500/20">
+                    <img
+                      src={founderImg}
+                      alt="Co-Founder"
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
                   </div>
                 </div>
-              </Card>
-
-              <div className="absolute -top-5 right-4 rounded-full bg-white/90 px-4 py-1.5 text-xs font-semibold text-primary shadow-soft">
-                +420 points today
               </div>
-
-              <Card className="absolute -bottom-8 -left-6 border-white/35 bg-white/20 backdrop-blur text-white shadow-card">
-                <div className="px-4 py-3">
-                  <p className="text-[11px] uppercase tracking-wider text-white/80">Active drive</p>
-                  <p className="mt-1 text-sm font-semibold">Clean Street Sunday, Ward 7</p>
-                </div>
-              </Card>
+              
+              {/* Label */}
+              <p className="text-xs uppercase tracking-widest text-white/80 font-semibold mb-2">CO-FOUNDER</p>
+              
+              {/* Name */}
+              <h3 className="text-xl sm:text-2xl md:text-2xl lg:text-3xl font-bold text-white drop-shadow-lg text-center">Palak Bhadoriya</h3>
             </div>
           </div>
         </div>
@@ -178,18 +166,18 @@ function Stat({ n, l }: { n: string; l: string }) {
 
 function Stories() {
   return (
-    <section id="stories" className="py-20">
+    <section id="stories" className="py-12 md:py-20">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <div className="flex items-end justify-between gap-4 mb-8">
-          <div>
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8 md:mb-12">
+          <div className="flex-1">
             <span className="text-xs uppercase tracking-widest text-primary font-semibold">Stories</span>
-            <h2 className="mt-2 text-3xl md:text-4xl font-bold">Real change, told simply.</h2>
+            <h2 className="mt-2 text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">Real change, told simply.</h2>
           </div>
-          <Sparkles className="h-6 w-6 text-accent hidden md:block" />
+          <Sparkles className="h-6 w-6 text-accent flex-shrink-0 hidden sm:block" />
         </div>
       </div>
       <div className="overflow-x-auto scrollbar-hide pb-6">
-        <div className="flex gap-5 px-4 md:px-8 mx-auto max-w-7xl snap-x snap-mandatory">
+        <div className="flex gap-4 md:gap-5 px-4 md:px-8 mx-auto max-w-7xl snap-x snap-mandatory">
           {STORIES.map((s) => (
             <article
               key={s.id}
@@ -198,12 +186,12 @@ function Stories() {
               <div className="aspect-[4/3] overflow-hidden bg-muted">
                 <img src={IMG[s.img as keyof typeof IMG]} alt={s.title} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
               </div>
-              <div className="p-5">
+              <div className="p-4 md:p-5">
                 <span className={`inline-block text-[10px] uppercase tracking-wider px-2 py-1 rounded-full mb-2 ${
                   s.tag === "Urban" ? "bg-sky/30 text-foreground" :
                   s.tag === "Rural" ? "bg-primary-soft text-primary" : "bg-accent/30 text-earth-foreground"
                 }`}>{s.tag}</span>
-                <h3 className="font-semibold text-lg leading-snug">{s.title}</h3>
+                <h3 className="font-semibold text-base md:text-lg leading-snug">{s.title}</h3>
                 <p className="text-sm text-muted-foreground mt-2">{s.text}</p>
               </div>
             </article>
@@ -216,24 +204,24 @@ function Stories() {
 
 function Features() {
   return (
-    <section id="features" className="py-20">
+    <section id="features" className="py-12 md:py-20">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-xs uppercase tracking-widest text-primary font-semibold">What we offer</span>
-          <h2 className="mt-2 text-3xl md:text-4xl font-bold">Tools for everyone, everywhere</h2>
-          <p className="mt-3 text-muted-foreground">Designed for both city dwellers and village communities — clean, simple and friendly.</p>
+          <h2 className="mt-2 text-2xl sm:text-3xl md:text-4xl font-bold">Tools for everyone, everywhere</h2>
+          <p className="mt-3 text-sm md:text-base text-muted-foreground">Designed for both city dwellers and village communities — clean, simple and friendly.</p>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
           {FEATURES.map((f) => {
             const Icon = f.icon;
             return (
-              <Card key={f.title} className="p-6 hover:shadow-soft transition-shadow group border-border/60">
+              <Card key={f.title} className="p-5 md:p-6 hover:shadow-soft transition-shadow group border-border/60">
                 <div className={`h-12 w-12 rounded-xl flex items-center justify-center mb-4 ${
                   f.tone === "leaf" ? "bg-gradient-leaf" : "bg-gradient-warm"
                 } shadow-soft group-hover:scale-110 transition-transform`}>
                   <Icon className="h-6 w-6 text-primary-foreground" />
                 </div>
-                <h3 className="font-semibold text-lg">{f.title}</h3>
+                <h3 className="font-semibold text-base md:text-lg">{f.title}</h3>
                 <p className="text-sm text-muted-foreground mt-2">{f.desc}</p>
               </Card>
             );
@@ -248,47 +236,150 @@ function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   return (
     <section id="contact" className="py-20">
-      <div className="mx-auto max-w-3xl px-4 md:px-8">
-        <div className="text-center mb-10">
-          <span className="text-xs uppercase tracking-widest text-primary font-semibold">Contact</span>
-          <h2 className="mt-2 text-3xl md:text-4xl font-bold">Let's talk green.</h2>
-          <p className="mt-3 text-muted-foreground">Questions, ideas, partnerships — we'd love to hear from you.</p>
+      <div className="mx-auto max-w-7xl px-4 md:px-8">
+        <div className="text-center mb-16">
+          <span className="text-xs uppercase tracking-widest text-primary font-semibold">Get in touch</span>
+          <h2 className="mt-2 text-3xl md:text-4xl font-bold">Get in touch</h2>
+          <p className="mt-3 text-muted-foreground">Questions, ideas, or want to volunteer? We'd love to hear from you.</p>
         </div>
-        <Card className="p-6 md:p-8 shadow-card">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!form.name || !form.email || !form.message) {
-                toast.error("Please fill in all fields");
-                return;
-              }
-              toast.success("Thanks! We'll get back to you soon 🌱");
-              setForm({ name: "", email: "", message: "" });
-            }}
-            className="space-y-4"
-          >
-            <div className="grid md:grid-cols-2 gap-4">
-              <Field label="Your name">
-                <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="input" placeholder="Anika Verma" />
-              </Field>
-              <Field label="Email">
-                <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="input" placeholder="anika@example.com" />
-              </Field>
-            </div>
-            <Field label="Message">
-              <textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} rows={5} className="input resize-none" placeholder="How can we help?" />
-            </Field>
-            <Button type="submit" className="w-full md:w-auto">
-              Send message <Send className="ml-2 h-4 w-4" />
-            </Button>
-          </form>
-        </Card>
+        
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+          {/* Left: Contact Information */}
+          <div className="space-y-8">
+            <Card className="p-6 md:p-8 shadow-card">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                  <Leaf className="h-5 w-5 text-primary" />
+                </div>
+                <h3 className="text-xl font-bold">Contact Information</h3>
+              </div>
+              
+              <div className="space-y-6">
+                <ContactInfoItem 
+                  icon={<Leaf className="h-5 w-5" />}
+                  label="Name"
+                  value="Palak Bhadoriya"
+                />
+                <ContactInfoItem 
+                  icon={<BarChart3 className="h-5 w-5" />}
+                  label="Department"
+                  value="Civil Engineering Department"
+                />
+                <ContactInfoItem 
+                  icon={<Trophy className="h-5 w-5" />}
+                  label="Institution"
+                  value="Acropolis Institute of Technology and Research, Indore, Madhya Pradesh"
+                />
+                <ContactInfoItem 
+                  icon={<Send className="h-5 w-5" />}
+                  label="Email"
+                  value="bhadoriyapalakaloriya@gmail.com"
+                  isEmail={true}
+                />
+              </div>
+            </Card>
+          </div>
+
+          {/* Right: Contact Form */}
+          <div>
+            <Card className="p-6 md:p-8 shadow-card">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!form.name || !form.email || !form.message) {
+                    toast.error("Please fill in all fields");
+                    return;
+                  }
+                  toast.success("Thanks! We'll get back to you soon 🌱");
+                  setForm({ name: "", email: "", message: "" });
+                }}
+                className="space-y-5"
+              >
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <Field label="Name">
+                    <input 
+                      value={form.name} 
+                      onChange={(e) => setForm({ ...form, name: e.target.value })} 
+                      className="input" 
+                      placeholder="Your name" 
+                    />
+                  </Field>
+                  <Field label="Email">
+                    <input 
+                      type="email" 
+                      value={form.email} 
+                      onChange={(e) => setForm({ ...form, email: e.target.value })} 
+                      className="input" 
+                      placeholder="you@example.com" 
+                    />
+                  </Field>
+                </div>
+                <Field label="Message">
+                  <textarea 
+                    value={form.message} 
+                    onChange={(e) => setForm({ ...form, message: e.target.value })} 
+                    rows={4} 
+                    className="input resize-none" 
+                    placeholder="Tell us how we can help..." 
+                  />
+                </Field>
+                <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-white font-semibold">
+                  <Send className="mr-2 h-4 w-4" />
+                  Send Message
+                </Button>
+              </form>
+            </Card>
+          </div>
+        </div>
       </div>
       <style>{`
-        .input { width: 100%; border-radius: 0.75rem; border: 1px solid var(--color-border); background: var(--color-background); padding: 0.7rem 0.9rem; font-size: 0.9rem; outline: none; transition: border-color .15s, box-shadow .15s; }
-        .input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 18%, transparent); }
+        .input { 
+          width: 100%; 
+          border-radius: 0.75rem; 
+          border: 1px solid var(--color-border); 
+          background: var(--color-background); 
+          padding: 0.7rem 0.9rem; 
+          font-size: 0.9rem; 
+          outline: none; 
+          transition: border-color .15s, box-shadow .15s; 
+        }
+        .input:focus { 
+          border-color: var(--color-primary); 
+          box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 18%, transparent); 
+        }
       `}</style>
     </section>
+  );
+}
+
+function ContactInfoItem({ 
+  icon, 
+  label, 
+  value, 
+  isEmail 
+}: { 
+  icon: React.ReactNode; 
+  label: string; 
+  value: string;
+  isEmail?: boolean;
+}) {
+  return (
+    <div>
+      <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">{label}</p>
+      <div className="flex items-start gap-3">
+        <div className="text-primary mt-1 flex-shrink-0">{icon}</div>
+        {isEmail ? (
+          <a 
+            href={`mailto:${value}`} 
+            className="text-green-600 hover:underline font-medium"
+          >
+            {value}
+          </a>
+        ) : (
+          <p className="font-medium leading-relaxed">{value}</p>
+        )}
+      </div>
+    </div>
   );
 }
 
