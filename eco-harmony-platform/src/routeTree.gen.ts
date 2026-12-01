@@ -9,23 +9,35 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WorkerRouteImport } from './routes/worker'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorkerIndexRouteImport } from './routes/worker.index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as WorkerTasksRouteImport } from './routes/worker.tasks'
+import { Route as WorkerMapRouteImport } from './routes/worker.map'
+import { Route as WorkerHistoryRouteImport } from './routes/worker.history'
 import { Route as AppSettingsRouteImport } from './routes/app.settings'
 import { Route as AppReportRouteImport } from './routes/app.report'
 import { Route as AppProfileRouteImport } from './routes/app.profile'
 import { Route as AppChallengesRouteImport } from './routes/app.challenges'
 import { Route as AppAssistantRouteImport } from './routes/app.assistant'
+import { Route as AdminWorkersRouteImport } from './routes/admin.workers'
 import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as AdminMapRouteImport } from './routes/admin.map'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminIssuesRouteImport } from './routes/admin.issues'
 import { Route as AdminContentRouteImport } from './routes/admin.content'
 
+const WorkerRoute = WorkerRouteImport.update({
+  id: '/worker',
+  path: '/worker',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
@@ -51,6 +63,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkerIndexRoute = WorkerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => WorkerRoute,
+} as any)
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -60,6 +77,21 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AdminRoute,
+} as any)
+const WorkerTasksRoute = WorkerTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => WorkerRoute,
+} as any)
+const WorkerMapRoute = WorkerMapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => WorkerRoute,
+} as any)
+const WorkerHistoryRoute = WorkerHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => WorkerRoute,
 } as any)
 const AppSettingsRoute = AppSettingsRouteImport.update({
   id: '/settings',
@@ -86,6 +118,11 @@ const AppAssistantRoute = AppAssistantRouteImport.update({
   path: '/assistant',
   getParentRoute: () => AppRoute,
 } as any)
+const AdminWorkersRoute = AdminWorkersRouteImport.update({
+  id: '/workers',
+  path: '/workers',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminUsersRoute = AdminUsersRouteImport.update({
   id: '/users',
   path: '/users',
@@ -94,6 +131,11 @@ const AdminUsersRoute = AdminUsersRouteImport.update({
 const AdminMapRoute = AdminMapRouteImport.update({
   id: '/map',
   path: '/map',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminIssuesRoute = AdminIssuesRouteImport.update({
@@ -113,17 +155,24 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/worker': typeof WorkerRouteWithChildren
   '/admin/content': typeof AdminContentRoute
   '/admin/issues': typeof AdminIssuesRoute
+  '/admin/login': typeof AdminLoginRoute
   '/admin/map': typeof AdminMapRoute
   '/admin/users': typeof AdminUsersRoute
+  '/admin/workers': typeof AdminWorkersRoute
   '/app/assistant': typeof AppAssistantRoute
   '/app/challenges': typeof AppChallengesRoute
   '/app/profile': typeof AppProfileRoute
   '/app/report': typeof AppReportRoute
   '/app/settings': typeof AppSettingsRoute
+  '/worker/history': typeof WorkerHistoryRoute
+  '/worker/map': typeof WorkerMapRoute
+  '/worker/tasks': typeof WorkerTasksRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/worker/': typeof WorkerIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -131,15 +180,21 @@ export interface FileRoutesByTo {
   '/register': typeof RegisterRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/issues': typeof AdminIssuesRoute
+  '/admin/login': typeof AdminLoginRoute
   '/admin/map': typeof AdminMapRoute
   '/admin/users': typeof AdminUsersRoute
+  '/admin/workers': typeof AdminWorkersRoute
   '/app/assistant': typeof AppAssistantRoute
   '/app/challenges': typeof AppChallengesRoute
   '/app/profile': typeof AppProfileRoute
   '/app/report': typeof AppReportRoute
   '/app/settings': typeof AppSettingsRoute
+  '/worker/history': typeof WorkerHistoryRoute
+  '/worker/map': typeof WorkerMapRoute
+  '/worker/tasks': typeof WorkerTasksRoute
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
+  '/worker': typeof WorkerIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -148,17 +203,24 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/worker': typeof WorkerRouteWithChildren
   '/admin/content': typeof AdminContentRoute
   '/admin/issues': typeof AdminIssuesRoute
+  '/admin/login': typeof AdminLoginRoute
   '/admin/map': typeof AdminMapRoute
   '/admin/users': typeof AdminUsersRoute
+  '/admin/workers': typeof AdminWorkersRoute
   '/app/assistant': typeof AppAssistantRoute
   '/app/challenges': typeof AppChallengesRoute
   '/app/profile': typeof AppProfileRoute
   '/app/report': typeof AppReportRoute
   '/app/settings': typeof AppSettingsRoute
+  '/worker/history': typeof WorkerHistoryRoute
+  '/worker/map': typeof WorkerMapRoute
+  '/worker/tasks': typeof WorkerTasksRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/worker/': typeof WorkerIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -168,17 +230,24 @@ export interface FileRouteTypes {
     | '/app'
     | '/login'
     | '/register'
+    | '/worker'
     | '/admin/content'
     | '/admin/issues'
+    | '/admin/login'
     | '/admin/map'
     | '/admin/users'
+    | '/admin/workers'
     | '/app/assistant'
     | '/app/challenges'
     | '/app/profile'
     | '/app/report'
     | '/app/settings'
+    | '/worker/history'
+    | '/worker/map'
+    | '/worker/tasks'
     | '/admin/'
     | '/app/'
+    | '/worker/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -186,15 +255,21 @@ export interface FileRouteTypes {
     | '/register'
     | '/admin/content'
     | '/admin/issues'
+    | '/admin/login'
     | '/admin/map'
     | '/admin/users'
+    | '/admin/workers'
     | '/app/assistant'
     | '/app/challenges'
     | '/app/profile'
     | '/app/report'
     | '/app/settings'
+    | '/worker/history'
+    | '/worker/map'
+    | '/worker/tasks'
     | '/admin'
     | '/app'
+    | '/worker'
   id:
     | '__root__'
     | '/'
@@ -202,17 +277,24 @@ export interface FileRouteTypes {
     | '/app'
     | '/login'
     | '/register'
+    | '/worker'
     | '/admin/content'
     | '/admin/issues'
+    | '/admin/login'
     | '/admin/map'
     | '/admin/users'
+    | '/admin/workers'
     | '/app/assistant'
     | '/app/challenges'
     | '/app/profile'
     | '/app/report'
     | '/app/settings'
+    | '/worker/history'
+    | '/worker/map'
+    | '/worker/tasks'
     | '/admin/'
     | '/app/'
+    | '/worker/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -221,10 +303,18 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
+  WorkerRoute: typeof WorkerRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/worker': {
+      id: '/worker'
+      path: '/worker'
+      fullPath: '/worker'
+      preLoaderRoute: typeof WorkerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/register': {
       id: '/register'
       path: '/register'
@@ -260,6 +350,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/worker/': {
+      id: '/worker/'
+      path: '/'
+      fullPath: '/worker/'
+      preLoaderRoute: typeof WorkerIndexRouteImport
+      parentRoute: typeof WorkerRoute
+    }
     '/app/': {
       id: '/app/'
       path: '/'
@@ -273,6 +370,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/worker/tasks': {
+      id: '/worker/tasks'
+      path: '/tasks'
+      fullPath: '/worker/tasks'
+      preLoaderRoute: typeof WorkerTasksRouteImport
+      parentRoute: typeof WorkerRoute
+    }
+    '/worker/map': {
+      id: '/worker/map'
+      path: '/map'
+      fullPath: '/worker/map'
+      preLoaderRoute: typeof WorkerMapRouteImport
+      parentRoute: typeof WorkerRoute
+    }
+    '/worker/history': {
+      id: '/worker/history'
+      path: '/history'
+      fullPath: '/worker/history'
+      preLoaderRoute: typeof WorkerHistoryRouteImport
+      parentRoute: typeof WorkerRoute
     }
     '/app/settings': {
       id: '/app/settings'
@@ -309,6 +427,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAssistantRouteImport
       parentRoute: typeof AppRoute
     }
+    '/admin/workers': {
+      id: '/admin/workers'
+      path: '/workers'
+      fullPath: '/admin/workers'
+      preLoaderRoute: typeof AdminWorkersRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/users': {
       id: '/admin/users'
       path: '/users'
@@ -321,6 +446,13 @@ declare module '@tanstack/react-router' {
       path: '/map'
       fullPath: '/admin/map'
       preLoaderRoute: typeof AdminMapRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/issues': {
@@ -343,16 +475,20 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminContentRoute: typeof AdminContentRoute
   AdminIssuesRoute: typeof AdminIssuesRoute
+  AdminLoginRoute: typeof AdminLoginRoute
   AdminMapRoute: typeof AdminMapRoute
   AdminUsersRoute: typeof AdminUsersRoute
+  AdminWorkersRoute: typeof AdminWorkersRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminContentRoute: AdminContentRoute,
   AdminIssuesRoute: AdminIssuesRoute,
+  AdminLoginRoute: AdminLoginRoute,
   AdminMapRoute: AdminMapRoute,
   AdminUsersRoute: AdminUsersRoute,
+  AdminWorkersRoute: AdminWorkersRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 
@@ -378,12 +514,30 @@ const AppRouteChildren: AppRouteChildren = {
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
+interface WorkerRouteChildren {
+  WorkerHistoryRoute: typeof WorkerHistoryRoute
+  WorkerMapRoute: typeof WorkerMapRoute
+  WorkerTasksRoute: typeof WorkerTasksRoute
+  WorkerIndexRoute: typeof WorkerIndexRoute
+}
+
+const WorkerRouteChildren: WorkerRouteChildren = {
+  WorkerHistoryRoute: WorkerHistoryRoute,
+  WorkerMapRoute: WorkerMapRoute,
+  WorkerTasksRoute: WorkerTasksRoute,
+  WorkerIndexRoute: WorkerIndexRoute,
+}
+
+const WorkerRouteWithChildren =
+  WorkerRoute._addFileChildren(WorkerRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   AppRoute: AppRouteWithChildren,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
+  WorkerRoute: WorkerRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

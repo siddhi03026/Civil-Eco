@@ -9,6 +9,9 @@ import dashboardRoutes from "./routes/dashboardRoutes.js";
 import chatRoutes from "./routes/chatRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import publicRoutes from "./routes/publicRoutes.js";
+import workerRoutes from "./routes/workerRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
+import announcementRoutes from "./routes/announcementRoutes.js";
 import { errorHandler, notFound } from "./middleware/errorMiddleware.js";
 
 const app = express();
@@ -30,7 +33,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/uploads", express.static(path.resolve("uploads")));
 
 app.get("/api/health", (req, res) => {
-  res.json({ success: true, message: "Eco backend running" });
+  res.json({ success: true, message: "EcoSetu backend running" });
 });
 
 app.use("/api/auth", authRoutes);
@@ -40,6 +43,9 @@ app.use("/api/user", userRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/chat", chatRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/worker", workerRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/announcements", announcementRoutes);
 app.use("/api/public", publicRoutes);
 
 app.use(notFound);

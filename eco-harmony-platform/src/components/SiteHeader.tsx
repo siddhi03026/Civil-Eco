@@ -1,7 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { Logo } from "./Logo";
 import { Button } from "./ui/button";
-import { useAuth } from "@/lib/auth-store";
+import { getDashboardRoute, useAuth } from "@/lib/auth-store";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
@@ -35,7 +35,7 @@ export function SiteHeader() {
         <div className="hidden md:flex items-center gap-3">
           {user ? (
             <Button asChild variant="default">
-              <Link to={user.role === "admin" ? "/admin" : "/app"}>Open dashboard</Link>
+              <Link to={getDashboardRoute(user.role)}>Open dashboard</Link>
             </Button>
           ) : (
             <>
@@ -66,7 +66,7 @@ export function SiteHeader() {
             ))}
             {user ? (
               <Button asChild>
-                <Link to={user.role === "admin" ? "/admin" : "/app"}>Dashboard</Link>
+                <Link to={getDashboardRoute(user.role)}>Dashboard</Link>
               </Button>
             ) : (
               <div className="flex gap-2">

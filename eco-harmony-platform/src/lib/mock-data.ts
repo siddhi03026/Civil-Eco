@@ -42,40 +42,18 @@ export const STATES = Object.keys(INDIA_DATA);
 export const COUNTRIES = ["India"];
 
 export type Severity = "high" | "medium" | "low";
-export type Status = "pending" | "in-progress" | "resolved";
+export type Status = "pending" | "approved" | "assigned" | "in-progress" | "resolved" | "rejected";
 
-export interface Issue {
-  id: string;
-  title: string;
-  description: string;
-  type: string;
-  location: string;
-  severity: Severity;
-  status: Status;
-  reporter: string;
-  reportedAt: string;
-  x: number; // map %
-  y: number;
-}
-
-export const ISSUES: Issue[] = [
-  { id: "I-2041", title: "Overflowing trash bin", description: "Bin near park entrance has not been collected for 3 days.", type: "Garbage", location: "MG Road, Bengaluru", severity: "high", status: "pending", reporter: "Aarav S.", reportedAt: "2h ago", x: 32, y: 28 },
-  { id: "I-2042", title: "Open drainage", description: "Open manhole creates safety hazard for kids.", type: "Drainage", location: "Sector 14, Delhi", severity: "high", status: "in-progress", reporter: "Meera K.", reportedAt: "5h ago", x: 58, y: 40 },
-  { id: "I-2043", title: "Plastic littering on beach", description: "Heavy plastic waste washed up after weekend.", type: "Littering", location: "Marina Beach, Chennai", severity: "medium", status: "pending", reporter: "Ravi P.", reportedAt: "1d ago", x: 70, y: 62 },
-  { id: "I-2044", title: "Compost pit needed", description: "Village requests support for community compost area.", type: "Composting", location: "Anand village, Gujarat", severity: "low", status: "resolved", reporter: "Sita D.", reportedAt: "3d ago", x: 22, y: 70 },
-  { id: "I-2045", title: "Stagnant water pool", description: "Mosquito breeding risk near school.", type: "Water", location: "Old Quarter, Kochi", severity: "medium", status: "in-progress", reporter: "Anil J.", reportedAt: "6h ago", x: 48, y: 55 },
-  { id: "I-2046", title: "Broken public toilet", description: "Door latch broken, no water supply.", type: "Sanitation", location: "Bus stand, Amritsar", severity: "high", status: "pending", reporter: "Jaspreet K.", reportedAt: "12h ago", x: 38, y: 18 },
-];
-
-export const ISSUE_TYPES = ["Garbage", "Drainage", "Littering", "Composting", "Water", "Sanitation", "Other"];
-
-export const CHALLENGES = [
-  { id: 1, title: "Pick 5 pieces of litter", points: 20, category: "Daily" },
-  { id: 2, title: "Use a reusable water bottle today", points: 10, category: "Habit" },
-  { id: 3, title: "Segregate waste at home", points: 25, category: "Home" },
-  { id: 4, title: "Plant a sapling", points: 50, category: "Weekly" },
-  { id: 5, title: "Share an awareness post", points: 15, category: "Social" },
-  { id: 6, title: "Avoid single-use plastic for a day", points: 30, category: "Daily" },
+export const ISSUE_TYPES = [
+  "Garbage accumulation",
+  "Overflowing dustbins",
+  "Dirty streets and public places",
+  "Drainage blockage",
+  "River and water pollution",
+  "Water contamination",
+  "Sewage problems",
+  "Public toilet sanitation",
+  "Other environmental issues",
 ];
 
 export const STORIES = [

@@ -1,5 +1,7 @@
 import User from "../models/User.js";
+import WorkerProfile from "../models/WorkerProfile.js";
 import { asyncHandler } from "../middleware/asyncHandler.js";
+import { sanitizeText } from "../utils/helpers.js";
 
 export const getProfile = asyncHandler(async (req, res) => {
   const user = await User.findById(req.user._id).select("-password");
@@ -8,11 +10,16 @@ export const getProfile = asyncHandler(async (req, res) => {
     throw new Error("User not found");
   }
 
-  res.json({ success: true, user });
+  let workerProfile = null;
+  if (user.role === "worker") {
+    workerProfile = await WorkerProfile.findOne({ userId: user._id });
+  }
+
+  res.json({ success: true, user, workerProfile });
 });
 
 export const updateUser = asyncHandler(async (req, res) => {
-  const allowed = ["name", "mobile", "city", "state", "country", "areaType"];
+  const allowed = ["name", "mobile", "address", "city", "state", "country", "areaType"];
   const settingsAllowed = ["language", "voiceEnabled", "notifications"];
 
   const user = await User.findById(req.user._id);
@@ -23,7 +30,9 @@ export const updateUser = asyncHandler(async (req, res) => {
 
   for (const key of allowed) {
     if (req.body[key] !== undefined) {
-      user[key] = req.body[key];
+      user[key] = key === "areaType"
+        ? (req.body[key] === "rural" ? "rural" : "urban")
+        : sanitizeText(String(req.body[key]), 200);
     }
   }
 
@@ -36,5 +45,24 @@ export const updateUser = asyncHandler(async (req, res) => {
   }
 
   await user.save();
-  res.json({ success: true, message: "Profile updated", user });
+  res.json({
+    success: true,
+    message: "Profile updated",
+    user: {
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      mobile: user.mobile,
+      address: user.address || "",
+      city: user.city,
+      state: user.state,
+      country: user.country,
+      areaType: user.areaType,
+      role: user.role,
+      isActive: user.isActive !== false,
+      badges: user.badges || [],
+      settings: user.settings,
+      createdAt: user.createdAt,
+    },
+  });
 });

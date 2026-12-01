@@ -4,7 +4,6 @@ import { apiRequest } from "@/lib/api";
 import { getToken } from "@/lib/auth-store";
 import { useEffect, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-import type { Icon } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { toast } from "sonner";
 
@@ -15,20 +14,24 @@ export const Route = createFileRoute("/admin/map")({
 type Severity = "high" | "medium" | "low";
 
 type MarkerData = {
+  _id?: string;
+  trackingId?: string;
+  title?: string;
+  issueType?: string;
+  city?: string;
   latitude: number;
   longitude: number;
   severity: Severity;
-  status: "pending" | "in-progress" | "resolved";
+  status: string;
 };
 
 function AdminMap() {
   const [markers, setMarkers] = useState<MarkerData[]>([]);
+  const [statusFilter, setStatusFilter] = useState("all");
   const [L, setL] = useState<any>(null);
 
   useEffect(() => {
-    // Dynamically import Leaflet to avoid SSR issues if any
     import("leaflet").then((leaflet) => {
-      // Fix for default marker icons
       // @ts-ignore
       delete leaflet.Icon.Default.prototype._getIconUrl;
       leaflet.Icon.Default.mergeOptions({
@@ -47,6 +50,8 @@ function AdminMap() {
       .catch((err) => toast.error(err instanceof Error ? err.message : "Failed to load map markers"));
   }, []);
 
+  const filtered = markers.filter((m) => statusFilter === "all" || m.status === statusFilter);
+
   const getIcon = (severity: Severity) => {
     if (!L) return undefined;
     const color = severity === "high" ? "#ef4444" : severity === "medium" ? "#f59e0b" : "#22c55e";
@@ -64,9 +69,19 @@ function AdminMap() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl md:text-3xl font-bold">Issue map</h1>
-        <p className="text-muted-foreground mt-1">Real-time geographic distribution (OpenStreetMap).</p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-bold">Issue map</h1>
+          <p className="text-muted-foreground mt-1">Real-time geographic distribution (OpenStreetMap).</p>
+        </div>
+        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-3 py-2 rounded-xl border border-border bg-card text-sm">
+          <option value="all">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="assigned">Assigned</option>
+          <option value="in-progress">In Progress</option>
+          <option value="resolved">Resolved</option>
+        </select>
       </div>
       <div className="flex flex-wrap items-center gap-4 text-sm">
         <Legend color="bg-destructive" label="High Severity" />
@@ -75,29 +90,21 @@ function AdminMap() {
       </div>
 
       <Card className="overflow-hidden shadow-card h-[600px] border-none">
-        <MapContainer 
-          center={[20.5937, 78.9629]} 
-          zoom={5} 
-          style={{ height: "100%", width: "100%" }}
-          scrollWheelZoom={true}
-        >
+        <MapContainer center={[20.5937, 78.9629]} zoom={5} style={{ height: "100%", width: "100%" }} scrollWheelZoom={true}>
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          {markers.map((m, idx) => (
-            <Marker 
-              key={idx} 
-              position={[m.latitude, m.longitude]} 
-              icon={getIcon(m.severity)}
-            >
+          {filtered.map((m, idx) => (
+            <Marker key={m._id || idx} position={[m.latitude, m.longitude]} icon={getIcon(m.severity)}>
               <Popup>
                 <div className="p-1">
-                  <div className="font-bold border-b pb-1 mb-2 capitalize">{m.severity} Severity Issue</div>
+                  {m.trackingId && <div className="text-[11px] font-mono font-semibold text-primary">{m.trackingId}</div>}
+                  <div className="font-bold border-b pb-1 mb-2">{m.title || `${m.severity} Severity Issue`}</div>
                   <div className="text-xs space-y-1">
+                    {m.city && <p><strong>City:</strong> {m.city}</p>}
                     <p><strong>Status:</strong> <span className="capitalize">{m.status}</span></p>
-                    <p><strong>Lat:</strong> {m.latitude.toFixed(4)}</p>
-                    <p><strong>Lng:</strong> {m.longitude.toFixed(4)}</p>
+                    <p><strong>Lat:</strong> {m.latitude.toFixed(4)}, <strong>Lng:</strong> {m.longitude.toFixed(4)}</p>
                   </div>
                 </div>
               </Popup>
@@ -105,17 +112,6 @@ function AdminMap() {
           ))}
         </MapContainer>
       </Card>
-      
-      <style>{`
-        .leaflet-container {
-          background: #f8fafc;
-          border-radius: 1rem;
-        }
-        .custom-div-icon {
-          background: transparent;
-          border: none;
-        }
-      `}</style>
     </div>
   );
 }

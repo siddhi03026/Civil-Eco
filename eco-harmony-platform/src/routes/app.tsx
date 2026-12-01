@@ -1,9 +1,10 @@
 import { Link, useLocation, Outlet, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Logo } from "@/components/Logo";
-import { useAuth } from "@/lib/auth-store";
+import { NotificationBell } from "@/components/NotificationBell";
+import { getDashboardRoute, isCitizenRole, useAuth } from "@/lib/auth-store";
 import { useEffect, useState } from "react";
 import {
-  LayoutDashboard, Trophy, Bot, Camera, User, Settings, LogOut, Menu, X, Bell,
+  LayoutDashboard, Trophy, Bot, Camera, User, Settings, LogOut, Menu, X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -15,25 +16,33 @@ const NAV = [
   { to: "/app", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { to: "/app/challenges", label: "Daily Challenges", icon: Trophy },
   { to: "/app/assistant", label: "AI Assistant", icon: Bot },
-  { to: "/app/report", label: "Report Issue", icon: Camera },
+  { to: "/app/report", label: "Report & Track", icon: Camera },
   { to: "/app/profile", label: "Profile", icon: User },
   { to: "/app/settings", label: "Settings", icon: Settings },
 ];
 
 function AppShell() {
-  const { user, logout } = useAuth();
+  const { user, token, logout } = useAuth();
   const nav = useNavigate();
   const loc = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    if (user === null) {
-      // Auto-create a guest user instead of redirecting (mock-only)
-    }
     setMobileOpen(false);
-  }, [loc.pathname, user]);
+    if (!user || !token) {
+      nav({ to: "/login" });
+      return;
+    }
+    if (!isCitizenRole(user.role)) {
+      nav({ to: getDashboardRoute(user.role) });
+    }
+  }, [loc.pathname, user, token, nav]);
 
-  const displayName = user?.name || "Friend";
+  if (!user || !token || !isCitizenRole(user.role)) {
+    return null;
+  }
+
+  const displayName = user.name || "Friend";
 
   return (
     <div className="min-h-screen flex bg-secondary/30">
@@ -82,17 +91,14 @@ function AppShell() {
               <span className="text-foreground font-medium">Hello, {displayName.split(" ")[0]}</span> — let's make today greener.
             </div>
             <div className="flex items-center gap-3">
-              <button className="p-2 rounded-lg hover:bg-muted relative">
-                <Bell className="h-4 w-4" />
-                <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-primary" />
-              </button>
+              <NotificationBell />
               <Link to="/app/profile" className="flex items-center gap-2.5 px-2 py-1 rounded-xl hover:bg-muted">
                 <div className="h-8 w-8 rounded-full bg-gradient-leaf flex items-center justify-center text-primary-foreground text-sm font-semibold">
                   {displayName.charAt(0).toUpperCase()}
                 </div>
                 <div className="hidden sm:block text-left">
                   <div className="text-xs font-semibold leading-tight">{displayName}</div>
-                  <div className="text-[10px] text-muted-foreground">{user?.area || "Urban"} member</div>
+                  <div className="text-[10px] text-muted-foreground">{user.area || "Urban"} Citizen</div>
                 </div>
               </Link>
             </div>

@@ -6,7 +6,6 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { IMG } from "@/lib/images";
 import { apiRequest } from "@/lib/api";
 import { STORIES } from "@/lib/mock-data";
-import founderImg from "@/assets/image.png.jpeg";
 import {
   Camera, Trophy, BarChart3, Bot, Leaf, ArrowRight, Send, Sparkles,
 } from "lucide-react";
@@ -93,61 +92,33 @@ function Hero() {
         <div className="hero-orb hero-orb--two animate-drift-right" />
       </div>
       <div className="relative z-10 mx-auto max-w-7xl px-4 md:px-8 pt-12 md:pt-20 lg:pt-24 pb-16 md:pb-28 lg:pb-32">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.15fr_1fr] gap-6 md:gap-8 lg:gap-10 items-center">
-          {/* Left: copy */}
-          <div className="max-w-2xl animate-fade-in-up">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card/85 backdrop-blur border border-border/60 shadow-card text-xs font-medium text-foreground animate-slide-in-left">
-              <Leaf className="h-3.5 w-3.5 text-primary animate-sway" />
-              Sanitation · Awareness · Action
-            </div>
-            <h1 className="mt-4 md:mt-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] text-white drop-shadow-[0_2px_12px_rgba(0,40,15,0.45)]">
-              Clean Environment,<br />
-              <span className="text-white">Healthy Future</span>
-            </h1>
-            <p className="mt-4 md:mt-5 text-sm md:text-base lg:text-lg text-white/95 max-w-xl drop-shadow-[0_1px_6px_rgba(0,30,10,0.5)] animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-              Together we can build cleaner cities and greener villages. Report issues,
-              take daily challenges, and inspire your community.
-            </p>
-            <div className="mt-6 md:mt-8 flex flex-col sm:flex-row flex-wrap gap-3 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-              <Button asChild size="lg" className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 shadow-glow transition-transform hover:scale-105">
-                <Link to="/register">
-                  Get Started <ArrowRight className="ml-1 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" className="w-full sm:w-auto bg-primary/30 backdrop-blur border-white/40 text-white hover:bg-primary/50 hover:text-white transition-transform hover:scale-105">
-                <Link to="/app/report">Report Issue</Link>
-              </Button>
-            </div>
-            <div className="mt-8 md:mt-10 flex flex-col sm:flex-row flex-wrap gap-4 md:gap-6 text-sm text-white/90 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
-              <Stat n={`${stats.resolvedIssues.toLocaleString()}+`} l="Issues resolved" />
-              <Stat n={`${stats.communities}`} l="Cities & villages" />
-              <Stat n={`${(stats.totalPoints / 1000000).toFixed(1)}M`} l="Eco-points earned" />
-            </div>
+        <div className="max-w-2xl animate-fade-in-up">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card/85 backdrop-blur border border-border/60 shadow-card text-xs font-medium text-foreground animate-slide-in-left">
+            <Leaf className="h-3.5 w-3.5 text-primary animate-sway" />
+            Sanitation · Awareness · Action
           </div>
-
-          {/* Right: co-founder profile - Responsive on all screens */}
-          <div className="animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-            <div className="flex flex-col items-center justify-center py-8 md:py-12 lg:pt-12">
-              {/* Profile Image */}
-              <div className="relative mb-4 md:mb-6">
-                <div className="w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 lg:w-52 lg:h-52 rounded-full bg-gradient-to-br from-emerald-300 via-lime-200 to-green-300 p-1 shadow-lg hover:shadow-xl transition-shadow animate-flip-slow">
-                  <div className="w-full h-full rounded-full overflow-hidden bg-emerald-500/20">
-                    <img
-                      src={founderImg}
-                      alt="Co-Founder"
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-              </div>
-              
-              {/* Label */}
-              <p className="text-xs uppercase tracking-widest text-white/80 font-semibold mb-2">CO-FOUNDER</p>
-              
-              {/* Name */}
-              <h3 className="text-xl sm:text-2xl md:text-2xl lg:text-3xl font-bold text-white drop-shadow-lg text-center">Palak Bhadoriya</h3>
-            </div>
+          <h1 className="mt-4 md:mt-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] text-white drop-shadow-[0_2px_12px_rgba(0,40,15,0.45)]">
+            Clean Environment,<br />
+            <span className="text-white">Healthy Future</span>
+          </h1>
+          <p className="mt-4 md:mt-5 text-sm md:text-base lg:text-lg text-white/95 max-w-xl drop-shadow-[0_1px_6px_rgba(0,30,10,0.5)] animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+            Together we can build cleaner cities and greener villages. Report issues,
+            take daily challenges, and inspire your community.
+          </p>
+          <div className="mt-6 md:mt-8 flex flex-col sm:flex-row flex-wrap gap-3 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+            <Button asChild size="lg" className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 shadow-glow transition-transform hover:scale-105">
+              <Link to="/register">
+                Get Started <ArrowRight className="ml-1 h-4 w-4" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" className="w-full sm:w-auto bg-primary/30 backdrop-blur border-white/40 text-white hover:bg-primary/50 hover:text-white transition-transform hover:scale-105">
+              <Link to="/app/report">Report Issue</Link>
+            </Button>
+          </div>
+          <div className="mt-8 md:mt-10 flex flex-col sm:flex-row flex-wrap gap-4 md:gap-6 text-sm text-white/90 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+            <Stat n={`${stats.resolvedIssues.toLocaleString()}+`} l="Issues resolved" />
+            <Stat n={`${stats.communities}`} l="Cities & villages" />
+            <Stat n={`${(stats.totalPoints / 1000000).toFixed(1)}M`} l="Eco-points earned" />
           </div>
         </div>
       </div>
@@ -234,6 +205,7 @@ function Features() {
 
 function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [sending, setSending] = useState(false);
   return (
     <section id="contact" className="py-20">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
@@ -243,55 +215,28 @@ function Contact() {
           <p className="mt-3 text-muted-foreground">Questions, ideas, or want to volunteer? We'd love to hear from you.</p>
         </div>
         
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-          {/* Left: Contact Information */}
-          <div className="space-y-8">
-            <Card className="p-6 md:p-8 shadow-card">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
-                  <Leaf className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold">Contact Information</h3>
-              </div>
-              
-              <div className="space-y-6">
-                <ContactInfoItem 
-                  icon={<Leaf className="h-5 w-5" />}
-                  label="Name"
-                  value="Palak Bhadoriya"
-                />
-                <ContactInfoItem 
-                  icon={<BarChart3 className="h-5 w-5" />}
-                  label="Department"
-                  value="Civil Engineering Department"
-                />
-                <ContactInfoItem 
-                  icon={<Trophy className="h-5 w-5" />}
-                  label="Institution"
-                  value="Acropolis Institute of Technology and Research, Indore, Madhya Pradesh"
-                />
-                <ContactInfoItem 
-                  icon={<Send className="h-5 w-5" />}
-                  label="Email"
-                  value="bhadoriyapalakaloriya@gmail.com"
-                  isEmail={true}
-                />
-              </div>
-            </Card>
-          </div>
-
-          {/* Right: Contact Form */}
-          <div>
-            <Card className="p-6 md:p-8 shadow-card">
+        <div className="max-w-2xl mx-auto">
+          <Card className="p-6 md:p-8 shadow-card">
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
                   if (!form.name || !form.email || !form.message) {
                     toast.error("Please fill in all fields");
                     return;
                   }
-                  toast.success("Thanks! We'll get back to you soon 🌱");
-                  setForm({ name: "", email: "", message: "" });
+                  try {
+                    setSending(true);
+                    await apiRequest("/public/contact", {
+                      method: "POST",
+                      body: form,
+                    });
+                    toast.success("Thanks! We'll get back to you soon 🌱");
+                    setForm({ name: "", email: "", message: "" });
+                  } catch (err) {
+                    toast.error(err instanceof Error ? err.message : "Failed to send message");
+                  } finally {
+                    setSending(false);
+                  }
                 }}
                 className="space-y-5"
               >
@@ -323,13 +268,12 @@ function Contact() {
                     placeholder="Tell us how we can help..." 
                   />
                 </Field>
-                <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-white font-semibold">
+                <Button type="submit" disabled={sending} className="w-full bg-primary hover:bg-primary/90 text-white font-semibold">
                   <Send className="mr-2 h-4 w-4" />
-                  Send Message
+                  {sending ? "Sending..." : "Send Message"}
                 </Button>
               </form>
             </Card>
-          </div>
         </div>
       </div>
       <style>{`
@@ -349,37 +293,6 @@ function Contact() {
         }
       `}</style>
     </section>
-  );
-}
-
-function ContactInfoItem({ 
-  icon, 
-  label, 
-  value, 
-  isEmail 
-}: { 
-  icon: React.ReactNode; 
-  label: string; 
-  value: string;
-  isEmail?: boolean;
-}) {
-  return (
-    <div>
-      <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">{label}</p>
-      <div className="flex items-start gap-3">
-        <div className="text-primary mt-1 flex-shrink-0">{icon}</div>
-        {isEmail ? (
-          <a 
-            href={`mailto:${value}`} 
-            className="text-green-600 hover:underline font-medium"
-          >
-            {value}
-          </a>
-        ) : (
-          <p className="font-medium leading-relaxed">{value}</p>
-        )}
-      </div>
-    </div>
   );
 }
 

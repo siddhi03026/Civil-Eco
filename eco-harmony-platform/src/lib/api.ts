@@ -1,4 +1,5 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "https://civil-eco-backend.onrender.com/api";
+const API_ORIGIN = API_BASE.replace(/\/api\/?$/, "");
 
 type RequestOptions = {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
@@ -35,4 +36,13 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   return data as T;
 }
 
-export { API_BASE };
+export function getAssetUrl(filePath?: string | null): string {
+  if (!filePath) return "";
+  if (/^https?:\/\//i.test(filePath) || filePath.startsWith("blob:") || filePath.startsWith("data:")) {
+    return filePath;
+  }
+  const normalized = filePath.startsWith("/") ? filePath : `/${filePath}`;
+  return `${API_ORIGIN}${normalized}`;
+}
+
+export { API_BASE, API_ORIGIN };

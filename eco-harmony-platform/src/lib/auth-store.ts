@@ -1,17 +1,28 @@
 import { useEffect, useState } from "react";
 import { apiRequest } from "@/lib/api";
 
+export type UserRole = "user" | "citizen" | "worker" | "admin";
+
 export interface AppUser {
   id: string;
   name: string;
   email: string;
   mobile?: string;
+  address?: string;
   city?: string;
   state?: string;
   country?: string;
   areaType?: "urban" | "rural";
   area?: "Urban" | "Rural";
-  role: "user" | "admin";
+  role: UserRole;
+  isActive?: boolean;
+  badges?: Array<{ name: string; icon?: string; earnedAt?: string }>;
+  createdAt?: string;
+  workerProfile?: {
+    approvalStatus: "pending" | "approved" | "rejected";
+    points?: number;
+    badges?: Array<{ name: string; earnedAt?: string }>;
+  };
   settings?: {
     language: "Hindi" | "English";
     voiceEnabled: boolean;
@@ -22,32 +33,34 @@ export interface AppUser {
 interface AuthResponse {
   success: boolean;
   token: string;
-  user: {
-    id: string;
-    name: string;
-    email: string;
-    mobile?: string;
-    city?: string;
-    state?: string;
-    country?: string;
-    areaType?: "urban" | "rural";
-    role: "user" | "admin";
-    settings?: {
-      language: "Hindi" | "English";
-      voiceEnabled: boolean;
-      notifications: boolean;
-    };
-  };
+  user: AppUser;
+}
+
+interface WorkerRegisterResponse {
+  success: boolean;
+  pendingApproval: boolean;
+  message: string;
+  user: AppUser;
 }
 
 const USER_KEY = "eco_user";
 const TOKEN_KEY = "eco_token";
 
-function normalizeUser(user: AuthResponse["user"]): AppUser {
+function normalizeUser(user: AppUser): AppUser {
   return {
     ...user,
     area: user.areaType === "rural" ? "Rural" : "Urban",
   };
+}
+
+export function getDashboardRoute(role?: UserRole): "/admin" | "/worker" | "/app" {
+  if (role === "admin") return "/admin";
+  if (role === "worker") return "/worker";
+  return "/app";
+}
+
+export function isCitizenRole(role?: UserRole): boolean {
+  return role === "user" || role === "citizen";
 }
 
 export function getUser(): AppUser | null {
@@ -68,7 +81,7 @@ export function getToken(): string | null {
 export function setUser(u: AppUser | null, token?: string | null) {
   if (typeof window === "undefined") return;
   if (u) {
-    localStorage.setItem(USER_KEY, JSON.stringify(u));
+    localStorage.setItem(USER_KEY, JSON.stringify(normalizeUser(u)));
     if (token) localStorage.setItem(TOKEN_KEY, token);
   } else {
     localStorage.removeItem(USER_KEY);
@@ -87,15 +100,27 @@ export async function loginUser(email: string, password: string) {
   return user;
 }
 
+export async function loginAdmin(email: string, password: string) {
+  const data = await apiRequest<AuthResponse>("/auth/admin/login", {
+    method: "POST",
+    body: { email, password },
+  });
+  const user = normalizeUser(data.user);
+  setUser(user, data.token);
+  return user;
+}
+
 export async function registerUser(payload: {
   name: string;
   email: string;
   mobile: string;
+  address?: string;
   city: string;
   state: string;
   country: string;
   areaType: "urban" | "rural";
   password: string;
+  confirmPassword?: string;
 }) {
   const data = await apiRequest<AuthResponse>("/auth/register", {
     method: "POST",
@@ -106,17 +131,35 @@ export async function registerUser(payload: {
   return user;
 }
 
+export async function registerWorker(formData: FormData) {
+  return apiRequest<WorkerRegisterResponse>("/auth/register-worker", {
+    method: "POST",
+    body: formData,
+  });
+}
+
 export function useAuth() {
-  const [user, setLocal] = useState<AppUser | null>(null);
+  const [user, setLocal] = useState<AppUser | null>(() => getUser());
+  const [token, setTokenState] = useState<string | null>(() => getToken());
+
   useEffect(() => {
-    setLocal(getUser());
-    const onChange = () => setLocal(getUser());
-    window.addEventListener("eco-auth", onChange);
-    window.addEventListener("storage", onChange);
+    const sync = () => {
+      setLocal(getUser());
+      setTokenState(getToken());
+    };
+    sync();
+    window.addEventListener("eco-auth", sync);
+    window.addEventListener("storage", sync);
     return () => {
-      window.removeEventListener("eco-auth", onChange);
-      window.removeEventListener("storage", onChange);
+      window.removeEventListener("eco-auth", sync);
+      window.removeEventListener("storage", sync);
     };
   }, []);
-  return { user, token: getToken(), setUser, logout: () => setUser(null) };
+
+  return {
+    user,
+    token,
+    setUser,
+    logout: () => setUser(null),
+  };
 }
