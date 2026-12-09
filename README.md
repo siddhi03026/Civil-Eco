@@ -2,8 +2,7 @@
 
 EcoSetu is an AI-enabled, web-based platform for environmental cleanliness and sanitation management. Citizens report problems such as garbage accumulation, water pollution, blocked drainage and dirty streets; administrators review complaints and assign them to verified sanitation workers; and students and citizens earn eco-points by joining environmental challenges.
 
-> B.Tech (Computer Science & Engineering) Major Project, Acropolis Institute of Technology & Research, Indore (RGPV, Bhopal), July–Dec 2026.
-
+>
 ---
 
 ## Table of Contents
