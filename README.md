@@ -1,7 +1,7 @@
 # 🌿 EcoSetu – Clean Today, Green Tomorrow
 
 EcoSetu is an AI-enabled, web-based platform for environmental cleanliness and sanitation management. Citizens report problems such as garbage accumulation, water pollution, blocked drainage and dirty streets; administrators review complaints and assign them to verified sanitation workers; and students and citizens earn eco-points by joining environmental challenges.
-
+live link : https://civil-eco.vercel.app/
 >
 ---
 
